@@ -1,0 +1,15 @@
+{
+  "case_id": "68852adc-b61f-4358-9c7b-930f09524b3d",
+  "extracted_symptoms": {
+    "fever": false,
+    "cough_duration": 0
+  },
+  "triage_result": {
+    "severity": "routine",
+    "action": "SELF_CARE"
+  },
+  "estimated_wait_time": 1440,
+  "image_url": "/uploads/ee4ec49a-6ae0-44e7-8e4a-fe1e5b403145.png",
+  "ai_analysis": " With what I see, I think you have difficulty swallowing. This can be a symptom of several conditions, such as dysphagia or esophageal problems. Dysphagia is often characterized by the sensation of food getting stuck in the throat or chest after swallowing. It's important to consult with a healthcare provider for an evaluation and appropriate treatment. In the meantime, you may find it helpful to eat small bites and chew thoroughly before swallowing, avoiding large meals at once, and staying upright during and after eating to prevent food from pooling in the throat. If you have any chest pain or pressure, shortness of breath, or difficulty breathing, seek immediate medical attention as these can be signs of a more serious issue. ",
+  "note": "Mocked response due to database error."
+}

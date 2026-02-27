@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="HealthReach is an AI-powered orchestration system treating rural healthcare as a distributed network. Get instant triage and specialist matching.">
+  <meta property="og:description"
+    content="HealthReach is an AI-powered orchestration system treating rural healthcare as a distributed network. Get instant triage and specialist matching.">
+  <title>HealthReach | AI Orchestration</title>
+  <!-- Google Fonts: Inter for precision, Outfit for display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="hr-layout">
+    <!-- 80% Primary Action Area -->
+    <section class="hr-primary">
+      <header class="hr-header" style="justify-content: flex-start; gap: 2rem; margin-bottom: 3rem;">
+        <a href="index.html" class="hr-back-link">[LOGOUT]</a>
+        <div class="hr-logo">HR_Triage<span class="hr-blink">_</span></div>
+        <div class="hr-badge">v1.2 // MVP</div>
+      </header>
+
+      <div class="hr-hero">
+        <h1 class="hr-title">Submit<br>Symptoms.</h1>
+        <p class="hr-subtitle">AI-Powered orchestration treating rural healthcare as a distributed network.</p>
+      </div>
+
+      <form id="triage-form" class="hr-form">
+        <div class="hr-form-group">
+          <label for="patient-id" class="hr-label">PATIENT UI_ID</label>
+          <input type="text" id="patient-id" class="hr-input" value="2a7cf73a-0e9e-4363-8a9d-5ac51ebdcae1" required>
+        </div>
+
+        <div class="hr-form-group">
+          <label for="language" class="hr-label">REPORTING LANGUAGE</label>
+          <select id="language" class="hr-select">
+            <option value="en" selected>English [EN]</option>
+            <option value="hi">Hindi [HI]</option>
+            <option value="bn">Bengali [BN]</option>
+            <option value="te">Telugu [TE]</option>
+            <option value="es">Spanish [ES]</option>
+          </select>
+        </div>
+
+        <div class="hr-form-group">
+          <label for="patient-image" class="hr-label">UPLOAD IMAGE (OPTIONAL)</label>
+          <input type="file" id="patient-image" class="hr-input" accept="image/*" style="padding: 10px;">
+        </div>
+
+        <div class="hr-form-group">
+          <label for="symptoms" class="hr-label">NATURAL LANGUAGE SYMPTOMS</label>
+          <textarea id="symptoms" class="hr-textarea" rows="4"
+            placeholder="Describe what the patient is feeling... e.g 'I have a high fever and continuous coughing for 14 days.'"
+            required></textarea>
+        </div>
+
+        <button type="submit" class="hr-btn" id="submit-btn">
+          <span class="btn-text">INITIATE TRIAGE [Enter]</span>
+          <span class="btn-loader" style="display: none;">PROCESSING...</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 20% Secondary Results Area -->
+    <section class="hr-secondary">
+      <div class="hr-results-container">
+        <h2 class="hr-results-title">DIAGNOSTIC TELEMETRY</h2>
+
+        <!-- Hidden by default until triage is complete -->
+        <div id="result-box" class="hr-result-box" style="display: none;">
+
+          <div class="hr-status-banner" id="status-banner">
+            <div class="status-indicator"></div>
+            <span id="severity-text">AWAITING DATA</span>
+          </div>
+
+          <div class="hr-data-block">
+            <span class="data-label">RECOMMENDED ACTION</span>
+            <div class="data-value highlight" id="action-text">--</div>
+          </div>
+
+          <div class="hr-data-block" id="patient-ai-container" style="display: none; margin-top: 1rem;">
+            <span class="data-label" style="color: var(--gradient-primary);">AI VISION PRE-ANALYSIS [MVP]</span>
+            <div class="data-value highlight" id="patient-ai-analysis"
+              style="font-size: 0.9rem; line-height: 1.5; color: var(--gradient-primary);">--</div>
+          </div>
+
+          <div class="hr-data-block">
+            <span class="data-label">EXTRACTED VECTORS</span>
+            <pre class="data-code" id="vectors-text">{}</pre>
+          </div>
+        </div>
+
+        <!-- Hidden by default until match is complete -->
+        <div id="match-box" class="hr-result-box" style="display: none; margin-top: 1rem;">
+
+          <div class="hr-status-banner match-banner">
+            <span id="match-status">MATCHING SPECIALIST...</span>
+          </div>
+
+          <div class="hr-data-block">
+            <span class="data-label">SPECIALIST ASSIGNED</span>
+            <div class="data-value" id="specialist-name">--</div>
+          </div>
+
+          <div class="hr-data-block">
+            <span class="data-label">ORCHESTRATION SCORE</span>
+            <div class="data-value" id="specialist-score">-- / 1.0</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

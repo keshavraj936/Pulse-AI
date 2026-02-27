@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="HealthReach is an AI-powered orchestration system treating rural healthcare as a distributed network. Get instant triage and specialist matching.">
+  <meta property="og:description"
+    content="HealthReach is an AI-powered orchestration system treating rural healthcare as a distributed network. Get instant triage and specialist matching.">
+  <title>HealthReach | Secure Login</title>
+  <!-- Google Fonts: Inter for precision, Outfit for display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body"
+  style="display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: var(--bg-dark);">
+
+  <div class="hr-login-card">
+    <div class="hr-login-header">
+      <div class="hr-logo">HR_Auth<span class="hr-blink">_</span></div>
+      <p class="hr-login-subtitle">SECURE GATEWAY V1.0</p>
+    </div>
+
+    <!-- Role Toggle -->
+    <div class="hr-role-toggle">
+      <button class="hr-toggle-btn active" id="btn-patient">PATIENT</button>
+      <button class="hr-toggle-btn" id="btn-doctor">SPECIALIST</button>
+    </div>
+
+    <form id="login-form" class="hr-form" style="margin-top: 2rem;">
+      <div class="hr-form-group">
+        <label for="auth-id" class="hr-label">IDENTITY PROTOCOL ID</label>
+        <input type="text" id="auth-id" class="hr-input login-input" placeholder="Enter system ID or phone number..."
+          required>
+      </div>
+
+      <div class="hr-form-group">
+        <label for="auth-pass" class="hr-label">SECURITY KEY</label>
+        <input type="password" id="auth-pass" class="hr-input login-input" placeholder="••••••••••••" required>
+      </div>
+
+      <button type="submit" class="hr-btn" id="login-submit-btn"
+        style="width: 100%; margin-top: 1rem;">AUTHENTICATE</button>
+      <p
+        style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem; text-align: center; letter-spacing: 1px;">
+        DEMO CREDENTIALS: <br> Patient: P-101 (password123) <br> Doctor: D-404 (doctor123)</p>
+      <div id="auth-error"
+        style="color: var(--danger-red); font-size: 0.8rem; margin-top: 1rem; text-align: center; display: none;"></div>
+    </form>
+  </div>
+
+  <!-- Minimal JS for UI switching and mock routing based on role -->
+  <script>
+    const btnPatient = document.getElementById('btn-patient');
+    const btnDoctor = document.getElementById('btn-doctor');
+    const loginCard = document.querySelector('.hr-login-card');
+    const submitBtn = document.getElementById('login-submit-btn');
+    const loginForm = document.getElementById('login-form');
+
+    // Default State: Patient
+    let currentRole = 'patient';
+
+    btnPatient.addEventListener('click', () => {
+      currentRole = 'patient';
+      btnPatient.classList.add('active');
+      btnDoctor.classList.remove('active');
+
+      loginCard.classList.remove('doctor-mode');
+      loginCard.classList.add('patient-mode');
+
+      submitBtn.className = 'hr-btn';
+    });
+
+    btnDoctor.addEventListener('click', () => {
+      currentRole = 'doctor';
+      btnDoctor.classList.add('active');
+      btnPatient.classList.remove('active');
+
+      loginCard.classList.remove('patient-mode');
+      loginCard.classList.add('doctor-mode');
+
+      submitBtn.className = 'hr-btn hr-btn-doctor';
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const authId = document.getElementById('auth-id').value;
+      const authPass = document.getElementById('auth-pass').value;
+      const errorDiv = document.getElementById('auth-error');
+
+      errorDiv.style.display = 'none';
+      submitBtn.innerText = "VERIFYING KEYS...";
+      submitBtn.style.opacity = '0.7';
+
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api/v1/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            auth_id: authId,
+            password: authPass,
+            role: currentRole
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+
+          // Optional: store token in localStorage for persistent sessions
+          localStorage.setItem('hr_auth_token', data.token);
+          localStorage.setItem('hr_user', JSON.stringify(data.user_details));
+
+          submitBtn.innerText = "ACCESS GRANTED";
+          submitBtn.style.background = currentRole === 'patient' ? "var(--acid-green)" : "var(--signal-orange)";
+          submitBtn.style.color = "var(--bg-dark)";
+
+          setTimeout(() => {
+            window.location.href = currentRole === 'patient' ? 'patient.html' : 'doctor.html';
+          }, 500);
+
+        } else {
+          const errData = await response.json();
+          errorDiv.innerText = `[SEC-ERR] ${errData.detail || "Authentication Failed"}`;
+          errorDiv.style.display = 'block';
+
+          submitBtn.innerText = "AUTHENTICATE";
+          submitBtn.style.opacity = '1';
+        }
+      } catch (error) {
+        errorDiv.innerText = `[SYS-ERR] API Unreachable.`;
+        errorDiv.style.display = 'block';
+        submitBtn.innerText = "AUTHENTICATE";
+        submitBtn.style.opacity = '1';
+      }
+    });
+  </script>
+</body>
+
+</html>
